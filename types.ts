@@ -1,9 +1,8 @@
-
 export interface ExamData {
   examCode: string;
-  part1: string[]; 
-  part2: string[]; 
-  part3: string[]; 
+  part1: string[];
+  part2: string[];
+  part3: string[];
 }
 
 export interface SubjectConfig {
@@ -19,6 +18,8 @@ export interface FileResult {
   config: SubjectConfig;
   data: ExamData[] | null;
   status: 'pending' | 'processing' | 'success' | 'error';
+  stage?: 'reading' | 'extracting';
+  durationMs?: number;
   error?: string;
 }
 

@@ -1,5 +1,8 @@
 {
   "name": "Chuyển đáp án đề Sở: PDF sang Excel",
   "description": "",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
