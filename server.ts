@@ -198,11 +198,13 @@ function normalizePart1Answer(value: unknown): string {
 function buildExtractionPrompt(config: SubjectConfigInput): string {
   const lines = [
     `Extract all Vietnamese exam answer keys (Mã đề) for subject "${config.name}".`,
-    `Note: Table cells may be pre-tagged as [examCode]=value for exact column alignment—always strictly follow the [examCode] tags when present.`,
+    `Note: Table cells may be pre-tagged as [examCode]=value or [Mã đề XXXX] / [Câu N]=value—always strictly follow those tags when present.`,
     `Return a JSON array ordered by examCode as found in the document.`,
     `1. part1: exactly ${config.p1Count} answers, each ONLY a single uppercase letter "A", "B", "C", or "D" (never include question numbers).`,
     config.p2Count > 0
-      ? `2. part2Subparts: exactly ${config.p2Count} objects in question order (1..${config.p2Count}), each with { a, b, c, d }. Map row 1a)->a, 1b)->b, 1c)->c, 1d)->d carefully without swapping any sub-part. Use "D" for Đ/D (True) and "S" for S (False).`
+      ? `2. part2Subparts: exactly ${config.p2Count} objects in question order (1..${config.p2Count}), each with { a, b, c, d }. Use "D" for Đ/D (True) and "S" for S (False).
+   - If the table has rows 1a), 1b), 1c), 1d) under exam-code columns: map 1a)->a, 1b)->b, 1c)->c, 1d)->d for each exam code.
+   - If the table is per-exam-code (e.g. heading "Mã đề 0101", header columns "Câu | 1 | 2 | 3 | 4", and rows "a)", "b)", "c)", "d)"): read VERTICALLY down column 1 for Question 1's {a,b,c,d}, column 2 for Question 2's {a,b,c,d}, etc. NEVER read horizontally across row a) as Question 1!`
       : `2. part2Subparts: empty array [].`,
     config.p3Count > 0
       ? `3. part3: exactly ${config.p3Count} short-answer values. Preserve exact numbers including minus signs and decimals (e.g., "-1.5", "0,25", "12").`
